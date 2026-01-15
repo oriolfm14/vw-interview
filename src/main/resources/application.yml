@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: preference-center
+  
+  datasource:
+    url: jdbc:h2:mem:preferencedb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: 
+  
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.vw.preferencecenter: DEBUG
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
