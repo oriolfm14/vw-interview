@@ -1,6 +1,6 @@
 # Preference Center API
 
-**Author:** [Your Name Here]
+**Author:** Oriol Fort
 
 A RESTful API for managing user consent preferences (email and SMS notifications) built with Kotlin and Spring Boot, following Hexagonal Architecture principles.
 
