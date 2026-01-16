@@ -10,9 +10,11 @@ import java.util.UUID
 
 class ConsentCalculatorTest {
     
+    private val consentCalculator = ConsentCalculator()
+    
     @Test
     fun `should return empty list for no events`() {
-        val consents = ConsentCalculator.calculateCurrentConsents(emptyList())
+        val consents = consentCalculator.calculateCurrentConsents(emptyList())
         assertTrue(consents.isEmpty())
     }
     
@@ -27,7 +29,7 @@ class ConsentCalculatorTest {
             createdAt = Instant.now()
         )
         
-        val consents = ConsentCalculator.calculateCurrentConsents(listOf(event))
+        val consents = consentCalculator.calculateCurrentConsents(listOf(event))
         
         assertEquals(1, consents.size)
         assertEquals(ConsentType.EMAIL_NOTIFICATIONS, consents[0].id)
@@ -51,7 +53,7 @@ class ConsentCalculatorTest {
             createdAt = now.plusSeconds(10)
         )
         
-        val consents = ConsentCalculator.calculateCurrentConsents(listOf(event1, event2))
+        val consents = consentCalculator.calculateCurrentConsents(listOf(event1, event2))
         
         assertEquals(1, consents.size)
         assertFalse(consents[0].enabled) // Later event overrides
@@ -74,7 +76,7 @@ class ConsentCalculatorTest {
             createdAt = now.plusSeconds(10)
         )
         
-        val consents = ConsentCalculator.calculateCurrentConsents(listOf(event1, event2))
+        val consents = consentCalculator.calculateCurrentConsents(listOf(event1, event2))
         
         assertEquals(2, consents.size)
         val emailConsent = consents.find { it.id == ConsentType.EMAIL_NOTIFICATIONS }
@@ -113,7 +115,7 @@ class ConsentCalculatorTest {
         
         // Should apply in order: event2 (10s), event3 (20s), event1 (30s)
         // Final state should be from event1 (latest)
-        val consents = ConsentCalculator.calculateCurrentConsents(listOf(event1, event2, event3))
+        val consents = consentCalculator.calculateCurrentConsents(listOf(event1, event2, event3))
         
         assertEquals(1, consents.size)
         assertTrue(consents[0].enabled) // From event1 (latest)

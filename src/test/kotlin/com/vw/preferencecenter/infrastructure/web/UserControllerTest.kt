@@ -10,7 +10,25 @@ import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers.*
+import org.springframework.test.context.jdbc.Sql
+import org.springframework.transaction.annotation.Transactional
 
+@Sql(
+    statements = [
+        "DELETE FROM consent_event_items",
+        "DELETE FROM consent_events",
+        "DELETE FROM users"
+    ],
+    executionPhase = Sql.ExecutionPhase.BEFORE_TEST_METHOD
+)
+@Sql(
+    statements = [
+        "DELETE FROM consent_event_items",
+        "DELETE FROM consent_events",
+        "DELETE FROM users"
+    ],
+    executionPhase = Sql.ExecutionPhase.AFTER_TEST_METHOD
+)
 @SpringBootTest
 @AutoConfigureMockMvc
 class UserControllerTest {

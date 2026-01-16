@@ -23,7 +23,7 @@ class UserServiceTest {
     fun setUp() {
         userRepository = mockk()
         consentEventRepository = mockk()
-        consentCalculator = ConsentCalculator
+        consentCalculator = ConsentCalculator()
         userService = UserService(userRepository, consentEventRepository, consentCalculator)
     }
     
